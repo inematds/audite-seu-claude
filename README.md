@@ -59,6 +59,33 @@ python3 ~/audite-seu-claude/varrer.py . --home --html relatorio.html --saida-jso
 | `skill/audite-seu-claude/` | Skill para o Claude Code: audita, espera a sua aprovação, aplica o `correcoes.md`. Copie para `~/.claude/skills/`. |
 | `tests/` | 19 testes sem rede: `python3 -m unittest discover tests`. |
 
+## Quanto custa
+
+O guia, o kit e o relatório são grátis: a auditoria roda no seu computador, sem IA e sem cobrança por uso. Só para o Claude aplicar as correções você precisa já ter acesso ao Claude Code, e isso gasta o limite do seu plano. Confira o preço no site oficial.
+
+- **🧠 IA:** O Claude Code lê a lista que você aprovou e faz só aquelas correções. Isso gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O auditor em Python lê sua configuração e monta o relatório com gráficos e a lista de correções. Não usa IA nem internet.
+
+## O que vem no kit
+
+Este kit serve para achar, na configuração do seu Claude Code, as instruções antigas que atrapalham o Claude Fable 5.2 e corrigir só o que você aprovar. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Auditor da configuração](varrer.py)**: lê instruções, skills, memórias, plugins e scripts e aponta linhas antigas, com motivo e sugestão, sem alterar esses arquivos.
+- **[Relatório com gráficos](varrer.py)**: mostra os achados por tema e gravidade numa página que abre no navegador, com caixas para você marcar o que aprova.
+- **[Medidor de peso](varrer.py)**: estima quanto texto entra em toda sessão e aponta skills repetidas; se você pedir, lista também as que parecem sem uso.
+- **[Lista de correções aprovadas](varrer.py)**: reúne só os itens que você marcou num pedido para o Claude, com a ordem de copiar o original antes de mudar.
+- **[Skill para o Claude Code](skill/audite-seu-claude/SKILL.md)**: ensina o Claude a rodar a auditoria, esperar a sua aprovação e aplicar só os itens aprovados.
+
+**O que vem junto**
+
+- **[Textos para terminar e avisar (em português e inglês)](blocos/)**: orientam o modelo a concluir a tarefa e avisar o andamento; servem para quem o usa por programa próprio.
+- **[Texto para relatório claro](blocos/relatorio-claro.md)**: pede ao Claude mensagens finais simples e completas, para quem não acompanhou o trabalho.
+- **[Modelo de aprovações](blocos/aprovacoes.md)**: separa as ações que pedem o seu sim das que o Claude faz sozinho; você troca os exemplos pelos seus.
+- **[Passo a passo da biblioteca de skills](blocos/biblioteca-skills.md)**: explica como guardar as skills pouco usadas fora do carregamento, com um índice para o Claude achar cada uma.
+- **[Testes e exemplos](tests/)**: conferem o auditor sem usar internet, com uma configuração cheia de problemas e outra limpa.
+
 ## O processo, do início ao fim
 
 | # | Passo | Comando | Quem |

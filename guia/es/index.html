@@ -99,7 +99,7 @@
   .phase .d span{color:var(--mut);font-size:.92rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
-</style>
+/* lista do kit (D41) */.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}@media(max-width:820px){.duas{grid-template-columns:1fr}}.bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}.lista{list-style:none;margin:0;padding:0}.lista li{padding:12px 0;border-top:1px solid var(--line)}.lista li:first-child{border-top:none}.lista strong{font-weight:600;display:block}.lista span{color:var(--mut);font-size:.97rem}</style>
 </head>
 
 <nav><div class="wrap">
@@ -140,7 +140,7 @@
 </header>
 
 <section id="resumo" class="resumo"><div class="wrap">
-  <span class="chip">En resumen</span>
+  <span class="kicker chip">Para qué sirve este kit</span>
   <p>audite-seu-claude es un pequeño programa en Python que lee la configuración de tu Claude Code (el archivo CLAUDE.md, las skills, las memorias, los plugins y los scripts) y señala las instrucciones escritas para modelos anteriores que ahora dificultan el uso de Claude Fable 5.2. Es para quienes usan Claude Code a diario y van a cambiar de modelo. Entrega un informe con gráficos y una lista de sugerencias; tú marcas las que apruebas y tu propio Claude aplica solo esas correcciones. Solo necesitas Python 3: no usa internet ni modifica tu configuración (solo guarda el informe donde le indiques).</p>
 </div></section>
 
@@ -218,6 +218,53 @@
     <div class="card"><h3><span class="num">4</span> Pide el formato del resumen</h3><p>«Escribe para quien no siguió el proceso; empieza por lo principal».</p></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>¿Y Opus 5.5? ¿Cambiar las reglas lo empeora?</h3><p>No. Los cambios anteriores siguen las buenas prácticas de Anthropic para los modelos Claude en general: indicar el motivo de cada regla, expresar claramente la acción y pedir que termine el trabajo también ayudan a Opus. Adivina mejor la intención, así que la mejora es menor. El esfuerzo se ajusta por modelo en <code>settings.json</code> (<code>modelSettings</code>), así que subir el Fable 5.2 no afecta a Opus. El único efecto es que el texto de «termina el trabajo» puede hacer que Opus trabaje y gaste un poco más en una tarea larga. Las reglas de seguridad (API, crédito, borrar, publicar) se mantienen igual en ambos.</p></div>
+</div></section>
+
+<section id="custos"><style>#custos .cu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:24px}#custos .cu-c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}#custos .cu-c h3{margin:0 0 8px;font-size:1.05rem}#custos .cu-c p{margin:0;color:var(--mut)}#custos .cu-t{margin-top:24px;border:1px solid var(--line);border-radius:14px;overflow:hidden}#custos table{width:100%;min-width:0;border-collapse:collapse;margin:0}#custos th,#custos td{text-align:left;vertical-align:top;padding:12px 14px;border:0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}#custos tr:last-child td{border-bottom:0}#custos td:nth-child(n+3){color:var(--mut)}#custos .cu-n{margin-top:16px;color:var(--mut)}@media(max-width:640px){#custos tr:first-child{display:none}#custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos tr:last-child{border-bottom:0}#custos td{display:block;padding:2px 0;border:0}#custos td:first-child{font-weight:700}#custos td:nth-child(n+3)::before{content:attr(data-l) ': ';font-weight:600}}#custos code{display:inline-block;max-width:100%;overflow-wrap:anywhere}</style><div class="wrap">
+<span class="kicker chip">Cuánto cuesta</span>
+<h2>Qué es gratis y qué gasta IA</h2>
+<p class="sub">La guía, el kit y el informe son gratis: la auditoría se ejecuta en tu computadora, sin IA y sin cobro por uso. Solo para que Claude aplique las correcciones necesitas tener ya acceso a Claude Code, y eso consume el límite de tu plan. Consulta el precio en el sitio oficial.</p>
+<div class="cu-g">
+<div class="cu-c"><h3>🧠 IA</h3><p>Claude Code lee la lista que aprobaste y hace solo esas correcciones. Eso consume el límite de tu plan.</p></div>
+<div class="cu-c"><h3>⚙️ Programa, sin IA</h3><p>El auditor en Python lee tu configuración y arma el informe con gráficos y la lista de correcciones. No usa IA ni internet.</p></div>
+</div>
+<div class="cu-t"><table>
+<tr><th>Etapa</th><th>Quién lo hace</th><th>Qué gasta</th><th>Dónde se cambia el modelo</th></tr>
+<tr><td data-l="Etapa">Auditar la configuración y generar el informe</td><td data-l="Quién lo hace">⚙️ varrer.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Leer el informe, marcar lo que apruebas y generar la lista de correcciones</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Aplicar solo las correcciones aprobadas</td><td data-l="Quién lo hace">🧠 Claude Code</td><td data-l="Qué gasta">límite de tu plan</td><td data-l="Dónde se cambia el modelo">el modelo de la sesión abierta</td></tr>
+<tr><td data-l="Etapa">Ejecutar el auditor de nuevo y comparar</td><td data-l="Quién lo hace">⚙️ varrer.py</td><td data-l="Qué gasta">nada</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+<tr><td data-l="Etapa">Pegar un texto listo, solo si aparece el problema</td><td data-l="Quién lo hace">🙋 tú</td><td data-l="Qué gasta">pegar es gratis; algunos textos aumentan el consumo de la IA después</td><td data-l="Dónde se cambia el modelo">no usa modelo</td></tr>
+</table></div>
+<p class="cu-n">Si pides la auditoría mediante la skill, dentro de Claude Code, la conversación también consume el límite del plan; si ejecutas el comando en la terminal, no.</p>
+</div></section>
+
+<section id="kit"><div class="wrap">
+<span class="kicker chip">Qué incluye el kit</span>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a encontrar, en la configuración de tu Claude Code, las instrucciones antiguas que dificultan el uso de Claude Fable 5.2 y a corregir solo lo que tú apruebes. Para eso, recibes todo lo que está en la lista de abajo. Es gratis y viene en una sola carpeta; necesitas Python 3 para el auditor y Claude Code para aplicar las correcciones.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Auditor de la configuración</strong><span>lee instrucciones, skills, memorias, plugins y scripts y señala las líneas antiguas, con motivo y sugerencia, sin modificar esos archivos.</span></div></li>
+<li><div><strong>Informe con gráficos</strong><span>muestra los hallazgos por tema y gravedad en una página que se abre en el navegador, con casillas para que marques lo que apruebas.</span></div></li>
+<li><div><strong>Medidor de peso</strong><span>estima cuánto texto entra en cada sesión y señala las skills repetidas; si lo pides, también lista las que parecen sin uso.</span></div></li>
+<li><div><strong>Lista de correcciones aprobadas</strong><span>reúne solo los ítems que marcaste en una solicitud para Claude, con la indicación de copiar el original antes de cambiarlo.</span></div></li>
+<li><div><strong>Skill para Claude Code (en portugués)</strong><span>le enseña a Claude a ejecutar la auditoría, esperar tu aprobación y aplicar solo los ítems aprobados.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Lo que viene incluido</h3>
+<ul class="lista sim">
+<li><div><strong>Textos para terminar y avisar (en portugués e inglés)</strong><span>orientan al modelo a terminar la tarea y avisar del avance; sirven para quienes lo usan desde un programa propio.</span></div></li>
+<li><div><strong>Texto para un informe claro (en portugués)</strong><span>le pide a Claude mensajes finales simples y completos, para quienes no siguieron el trabajo.</span></div></li>
+<li><div><strong>Plantilla de aprobaciones (en portugués)</strong><span>separa las acciones que requieren tu sí de las que Claude hace por su cuenta; tú cambias los ejemplos por los tuyos.</span></div></li>
+<li><div><strong>Paso a paso de la biblioteca de skills (en portugués)</strong><span>explica cómo guardar las skills poco usadas fuera de la carga, con un índice para que Claude encuentre cada una.</span></div></li>
+<li><div><strong>Pruebas y ejemplos</strong><span>verifican el auditor sin usar internet, con una configuración llena de problemas y otra limpia.</span></div></li>
+</ul>
+</div>
+</div>
 </div></section>
 
 <section id="pre"><div class="wrap">

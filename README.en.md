@@ -59,6 +59,33 @@ python3 ~/audite-seu-claude/varrer.py . --home --html relatorio.html --saida-jso
 | `skill/audite-seu-claude/` | Skill for Claude Code: audits, waits for your approval, and applies `correcoes.md`. Copy it to `~/.claude/skills/`. |
 | `tests/` | 19 tests with no network access: `python3 -m unittest discover tests`. |
 
+## How much it costs
+
+The guide, the kit, and the report are free: the audit runs on your computer, with no AI and no usage charges. Only for Claude to apply the fixes do you need to already have access to Claude Code, and that uses up your plan's limit. Check the price on the official website.
+
+- **🧠 AI:** Claude Code reads the list you approved and makes only those fixes. This uses up your plan's limit.
+- **⚙️ Software, no AI:** The Python auditor reads your configuration and builds the report with charts and the list of fixes. It uses no AI and no internet.
+
+## What’s in the kit
+
+This kit helps you find, in your Claude Code configuration, the old instructions that get in Claude Fable 5.2's way and fix only what you approve. Here’s what you get:
+
+**The main pieces**
+
+- **[Configuration auditor](varrer.py)**: reads instructions, skills, memories, plugins, and scripts and flags old lines, with a reason and a suggestion, without changing those files.
+- **[Report with charts](varrer.py)**: shows the findings by topic and severity on a page that opens in your browser, with checkboxes for you to mark what you approve.
+- **[Weight meter](varrer.py)**: estimates how much text loads in every session and flags duplicate skills; if you ask, it also lists the ones that look unused.
+- **[List of approved fixes](varrer.py)**: gathers only the items you checked into a request for Claude, with the instruction to copy the original before changing anything.
+- **[Skill for Claude Code (in Portuguese)](skill/audite-seu-claude/SKILL.md)**: teaches Claude to run the audit, wait for your approval, and apply only the approved items.
+
+**What else is included**
+
+- **[Texts for finishing and reporting progress (in Portuguese and English)](blocos/en)**: guide the model to finish the task and report progress; they are useful for people who use it through their own program.
+- **[Text for a clear report](blocos/en/relatorio-claro.md)**: asks Claude for simple, complete final messages, for people who did not follow the work.
+- **[Approvals template (in Portuguese)](blocos/aprovacoes.md)**: separates the actions that need your yes from the ones Claude does on its own; you replace the examples with your own.
+- **[Skill library walkthrough (in Portuguese)](blocos/biblioteca-skills.md)**: explains how to keep rarely used skills out of the loading path, with an index so Claude can find each one.
+- **[Tests and examples](tests/)**: check the auditor without using the internet, with one configuration full of problems and another that is clean.
+
 ## The process, start to finish
 
 | # | Step | Command | Who |
